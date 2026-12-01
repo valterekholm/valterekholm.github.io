@@ -90,6 +90,7 @@
                 padding:10px 32%;
                 font-size: 30px;
                 border-radius: 10px;
+				user-select: none;
             }
 
             #bulldozer{
@@ -954,8 +955,14 @@
                 let url = document.URL;
                 let shareURL = url+"?code="+code;
 
-                dialog.innerHTML = dialog.innerHTML + "<textarea rows=5>" + shareURL + "</textarea>";
+                dialog.innerHTML = dialog.innerHTML + "<textarea id='shareArea' rows=5>" + shareURL + "</textarea>";
+				setTimeout(adjustShareArea, 200);
             }
+			
+			function adjustShareArea(){
+				let sA = document.getElementById("shareArea");
+				
+			}
 
             function progress(cData, tableId){
                 //alert("pr : " + progress_);

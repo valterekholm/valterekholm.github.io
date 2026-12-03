@@ -960,6 +960,7 @@
 				textArea.innerHTML = shareURL;
 				textArea.setAttribute("rows", 5);
 				textArea.id = "shareArea";
+				textArea.readOnly = true;
 				dialog.appendChild(textArea);
                 //dialog.innerHTML = dialog.innerHTML + "<textarea id='shareArea' rows=5>" + shareURL + "</textarea>";
 				setTimeout(function(){

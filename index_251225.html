@@ -11,7 +11,7 @@
 			body{
 				margin: 14px;
                 font-size: 16px;
-				overflow: clip;
+				/*overflow: clip;*/
 			}
             table{
                 border: 0px solid #ddd;
@@ -398,6 +398,10 @@
                     t2 = createTableFromData(cellData, idLabyrint);
                     document.body.insertBefore(t2,document.querySelector("#entryForm"));
                     document.querySelector("#bulldozer").className = "";
+					//test
+					if(windowHeight < windowWidth){
+						t2.style.float = "left";
+					}
                 }
                 
                 //document.body.appendChild(t); 
@@ -954,15 +958,48 @@
 
                 let url = document.URL;
                 let shareURL = url+"?code="+code;
-
-                dialog.innerHTML = dialog.innerHTML + "<textarea id='shareArea' rows=5>" + shareURL + "</textarea>";
-				setTimeout(adjustShareArea, 200);
+				let textArea = document.createElement("TEXTAREA");
+				textArea.innerHTML = shareURL;
+				textArea.setAttribute("rows", 5);
+				textArea.id = "shareArea";
+				dialog.appendChild(textArea);
+                //dialog.innerHTML = dialog.innerHTML + "<textarea id='shareArea' rows=5>" + shareURL + "</textarea>";
+				setTimeout(function(){
+					let shareArea = document.getElementById("shareArea");
+					fitTextareaFont(shareArea);
+					areaSelectAll(shareArea);
+					let ns = shareArea.nextSibling;
+					shareArea.parentElement.insertBefore(createCopyButton(), ns);
+				}, 200);
             }
-			
-			function adjustShareArea(){
-				let sA = document.getElementById("shareArea");
+			function createCopyButton() {
+				const button = document.createElement("button");
 				
+				button.textContent = "Kopiera";
+			
+				button.addEventListener("click", async () => {
+					const text = window.getSelection().toString();
+			
+					if (text) {
+						try {
+							await navigator.clipboard.writeText(text);
+							button.parentElement.removeChild(button);
+						} catch (err) {
+							console.error("Kunde inte kopiera:", err);
+						}
+					}
+				});
+			
+				return button;
 			}
+			
+			function areaSelectAll(textarea) {
+				const start = 0;
+				const end = textarea.innerHTML.length;
+				textarea.focus();
+				textarea.setSelectionRange(start, end);
+			}
+			
 
             function progress(cData, tableId){
                 //alert("pr : " + progress_);
@@ -1614,6 +1651,17 @@
                 newE.id = id;
                 return newE;
             }
+			function fitTextareaFont(textarea) {
+				let size = parseFloat(getComputedStyle(textarea).fontSize);
+				while (
+					(textarea.scrollHeight > textarea.clientHeight ||
+					textarea.scrollWidth > textarea.clientWidth) &&
+					size > 8
+					) {
+					size--;
+					textarea.style.fontSize = size + "px";
+				}
+			}
         </script>
     </body>
 </html>

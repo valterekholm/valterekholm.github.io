@@ -199,17 +199,6 @@
                 vertical-align: 3px;
             }
 
-
-            button#makeNew{
-                font-size: 2em;
-                padding:20px;
-                margin:20px auto;
-                display: block;
-                font-weight: bold;
-                color: #A73;
-            }
-            
-
             /*input range*/
             /*********** Baseline, reset styles ***********/
             input[type="range"] {
@@ -269,6 +258,15 @@
               outline: 3px solid #d1623d;
               outline-offset: 0.125rem;
             }
+			
+			.dialogButton{
+				font-size: 2em;
+				padding: 20px;
+				margin: 20px;
+				display: inline-block;
+				font-weight: bold;
+				color: #A73;
+			}
         </style>
     </head>
     <body>
@@ -976,6 +974,7 @@
 				const button = document.createElement("button");
 				
 				button.textContent = "Kopiera";
+				button.className = "dialogButton";
 			
 				button.addEventListener("click", async () => {
 					const text = window.getSelection().toString();
@@ -1407,6 +1406,7 @@
                 let makeNew = document.createElement("button");
                 makeNew.innerHTML = "Make new";
                 makeNew.id = "makeNew";
+				makeNew.className = "dialogButton";
                 makeNew.addEventListener("click", function(e){
                     window.location = window.location.origin + window.location.pathname;
                 });

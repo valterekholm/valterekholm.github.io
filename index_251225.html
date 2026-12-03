@@ -108,6 +108,10 @@
                 width:100%;
                 height:100%;
             }
+			
+			div#dialog{
+				transition: width 1s ease;
+			}
             @media screen and (max-width:400px) and (min-height:400px){
 
                 html, body{
@@ -266,6 +270,11 @@
 				display: inline-block;
 				font-weight: bold;
 				color: #A73;
+				transition: all 1s ease;
+			}
+			.shrinkedButton{
+				padding: 0px;
+				font-size: 0em;
 			}
         </style>
     </head>
@@ -968,14 +977,19 @@
 					fitTextareaFont(shareArea);
 					areaSelectAll(shareArea);
 					let ns = shareArea.nextSibling;
-					shareArea.parentElement.insertBefore(createCopyButton(), ns);
+					let cpyButton = createCopyButton();
+					shareArea.parentElement.insertBefore(cpyButton, ns);
+					setTimeout(function(){
+						cpyButton.classList.remove("shrinkedButton");
+						},
+					300);
 				}, 200);
             }
 			function createCopyButton() {
 				const button = document.createElement("button");
 				
 				button.textContent = "Copy";
-				button.className = "dialogButton";
+				button.className = "dialogButton shrinkedButton";
 			
 				button.addEventListener("click", async () => {
 					const text = window.getSelection().toString();
@@ -983,7 +997,12 @@
 					if (text) {
 						try {
 							await navigator.clipboard.writeText(text);
-							button.parentElement.removeChild(button);
+							button.classList.add("shrinkedButton");
+							setTimeout(function(){
+								button.parentElement.removeChild(button);
+								},
+							1000);
+								
 						} catch (err) {
 							console.error("Kunde inte kopiera:", err);
 						}

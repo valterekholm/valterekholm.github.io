@@ -9,7 +9,7 @@
                 box-sizing: border-box;
             }
 			body{
-				margin: 14px;
+				margin: 0;/*14px;*/
                 font-size: 16px;
 				/*overflow: clip;*/
 			}
@@ -302,6 +302,7 @@
         </div>
         <script>
             const fourBitsOn = 15;
+			interval_ = null;//global
             size_ = 4;
 
             progress_ = 0;
@@ -460,7 +461,7 @@
 
 
                 if(windowHeight > windowWidth){
-                setInterval(function(){
+                interval_ = setInterval(function(){
 
                     // 
                     let labyr = document.querySelector("#labyrint");
@@ -480,8 +481,11 @@
                         document.querySelector("#bulldozer").style.width=bullDSize+"px";
                         document.querySelector("#bulldozer").style.height=bullDSize+"px";
                         resizeCount++;
-                    }                    
+                    } else {
+						clearInterval(interval_);
+					}
                 }, 20);
+				
             }
             else{
                 //document.querySelector("#labyrint").style.float="left";
@@ -1003,6 +1007,7 @@
 						try {
 							await navigator.clipboard.writeText(text);
 							button.classList.add("shrinkedButton");
+							areaUnselect(document.getElementById("shareArea"));
 							setTimeout(function(){
 								button.parentElement.removeChild(button);
 								},
@@ -1022,6 +1027,11 @@
 				const end = textarea.innerHTML.length;
 				textarea.focus();
 				textarea.setSelectionRange(start, end);
+			}
+			
+			function areaUnselect(textarea){
+				textarea.setSelectionRange(textarea.innerHTML.length, textarea.innerHTML.length);
+				textarea.blur();
 			}
 			
 
@@ -1194,10 +1204,15 @@
 
             function moveToCell(cell){
                 let rect = cell.getBoundingClientRect();
+				
+				//nytt 4/12 -26
+				let tblRect = document.getElementById(idLabyrint).getBoundingClientRect();
+				let offsetY = tblRect.y;
+				console.log(offsetY);
 
                 //console.log(rect);
                 setTimeout(function(){
-                    moveBulldozerTo(rect.x+2, rect.y+2);
+                    moveBulldozerTo(rect.x+2, rect.y+3-offsetY);
                 },40);
                 
             }
@@ -1263,7 +1278,7 @@
             }
 
             function moveBulldozerUpStep(){
-
+				//console.log("moveBulldozerUpStep");
                 let bd = document.getElementById("bulldozer");
 
                 let bdx = parseInt(bd.offsetLeft);
@@ -1417,7 +1432,9 @@
             }
 
             function clearControlPanel(idCp){
+				console.log("clearControlPanel");
                 let cp = document.getElementById(idCp);
+				console.log(cp);
 
                 let btns = cp.getElementsByTagName("button");
 
@@ -1450,6 +1467,7 @@
                     let saveCode = describeTable();
                     shareUrl(saveCode);
                 }
+				message("Finnished");
             }
 
 

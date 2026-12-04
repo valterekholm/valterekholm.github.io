@@ -480,10 +480,10 @@
                     let cellWidth = allTds[0].getBoundingClientRect().width;
                     let wantedWidth = windowWidth-10;
                     //make labyrint bigger
-					let maxResizeIter = 0;
+					let maxResizeIter = 2;
                     if(cellData.width * cellWidth < wantedWidth && resizeCount < maxResizeIter){
                         let diff = windowWidth - (cellData.width * cellWidth);
-                        let newSize = cellWidth+parseInt(diff/10);
+                        let newSize = cellWidth+parseInt(diff/20);
                         let bullDSize = newSize-6;
                         let style = document.createElement("style");
                         style.innerHTML = "#labyrint td{ width:"+newSize+"px; height:"+newSize+"px}";

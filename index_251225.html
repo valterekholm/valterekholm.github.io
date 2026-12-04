@@ -162,7 +162,7 @@
                 background-color: rgba(255,255,255,.99);
                 border:10px solid rgba(130,100,100,.7);
                 border-radius: 20px;
-                padding: 22px 26px;
+                padding: 20px 25px;
                 font-family: 'Courier New', Courier, monospace;
                 margin-inline: auto;
                 opacity: 1;
@@ -175,11 +175,12 @@
             }
             div#entryForm h1{
                 font-size: 2.3em;
+				font-size: 5vw;
             }
 
             div#entryForm img{
-                width:190px;
-                margin:30px auto;
+                width:180px;
+                margin:20px auto;
                 display: block;
                 border-radius: 10px;
             }
@@ -189,6 +190,7 @@
             }
             #entryForm button{
                 font-size: 2em;
+				font-size: 4vw;
                 padding:20px;
                 margin:20px auto;
                 display: block;
@@ -200,8 +202,12 @@
             }
             #inputSize, #inputStart{
                 width:270px;
+				width: 38%;
                 vertical-align: 3px;
             }
+			#inputSize{
+				
+			}
 
             /*input range*/
             /*********** Baseline, reset styles ***********/
@@ -278,6 +284,9 @@
 				margin: 0px;
 				font-size: 0em;
 			}
+			.center{
+				text-align: center;
+			}
         </style>
 		<script src="speech_recogn.js"></script>
     </head>
@@ -286,13 +295,13 @@
         <div id="entryForm" class="hidden">
 
             <h1>Hello, let's make a labyrint</h1>
-            <div>
+            <div class="center">
                 <label for="inputSize">Choose size:</label>
                 <input type="range" min="3" max="20" id="inputSize" value="3">
                 <input type="number" readonly id="displayInputSize" value="3";>
             </div>
             <br>
-            <div>
+            <div class="center">
                 <label for="inputStart">Choose entry</label>
                 <input type="range" min="1" max="12" id="inputStart" value="1">
                 <input type="number" readonly id="displayInputStart" value="1">

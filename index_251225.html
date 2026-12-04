@@ -27,7 +27,8 @@
                 border-width: 0px;
                 width: 30px;
                 height: 10px;
-                padding: 4px;
+                padding: 0;
+				aspect-ratio: 1 / 1;
             }
             textarea{
                 font-size: 2rem;/*19px;*/
@@ -471,7 +472,7 @@
 
                 if(windowHeight > windowWidth){
                 interval_ = setInterval(function(){
-
+					console.log("h>w");
                     // 
                     let labyr = document.querySelector("#labyrint");
                     if(labyr == null) return;
@@ -479,7 +480,8 @@
                     let cellWidth = allTds[0].getBoundingClientRect().width;
                     let wantedWidth = windowWidth-10;
                     //make labyrint bigger
-                    if(cellData.width * cellWidth < wantedWidth && resizeCount<5){
+					let maxResizeIter = 0;
+                    if(cellData.width * cellWidth < wantedWidth && resizeCount < maxResizeIter){
                         let diff = windowWidth - (cellData.width * cellWidth);
                         let newSize = cellWidth+parseInt(diff/10);
                         let bullDSize = newSize-6;
@@ -489,12 +491,13 @@
                         moveToPosition(idLabyrint, bulldozer_.position);
                         document.querySelector("#bulldozer").style.width=bullDSize+"px";
                         document.querySelector("#bulldozer").style.height=bullDSize+"px";
+						console.log("resizeCount: " + resizeCount);
                         resizeCount++;
                     } else {
+						console.log("resizeCount : " + resizeCount);
 						clearInterval(interval_);
 					}
-                }, 20);
-				
+                }, 400);
             }
             else{
                 //document.querySelector("#labyrint").style.float="left";
@@ -819,9 +822,9 @@
 
                 //assuming table width and height are same
 				//added 4/12 -26
-				const adjust = -5;
+				//const adjust = -5;
 				//end added
-                let cellWidthPx = parseInt(tableWidthPx / cData.width) + adjust;
+                let cellWidthPx = parseInt(tableWidthPx / cData.width);
                 let toAdd = "\n\n#"+id+" td{ width: "+cellWidthPx+"px; height: "+cellWidthPx+"px; }\n \
                 #bulldozer{width: "+(cellWidthPx-4)+"px; height: "+(cellWidthPx-4)+"px;}";
                 addGlobalCss(toAdd);

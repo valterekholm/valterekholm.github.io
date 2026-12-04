@@ -1209,10 +1209,18 @@
 				let tblRect = document.getElementById(idLabyrint).getBoundingClientRect();
 				let offsetY = tblRect.y;
 				console.log(offsetY);
+				
+				let corrY = 0;
+				if(size_ < 19) corrY = 1;
+				if(size_ < 18) corrY = 2;
+				if(size_ < 9) corrY = 3;
+				if(corrY > 3) corrY = 3;//TODO: make this by logic
+				
+				console.log(corrY);
 
                 //console.log(rect);
                 setTimeout(function(){
-                    moveBulldozerTo(rect.x+2, rect.y+3-offsetY);
+                    moveBulldozerTo(rect.x+2, rect.y+corrY-offsetY);
                 },40);
                 
             }

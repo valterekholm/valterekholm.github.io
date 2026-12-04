@@ -87,14 +87,14 @@
             }
 
             .navBtn{
-                padding:10px 32%;
+                padding:6px 32%;
                 font-size: 30px;
                 border-radius: 10px;
 				user-select: none;
             }
 
             #bulldozer{
-                position: absolute;
+                position: absolute;/*fixed;*/
                 top: 0px;
                 left: 0px;
                 opacity:1;
@@ -279,6 +279,7 @@
 				font-size: 0em;
 			}
         </style>
+		<script src="speech_recogn.js"></script>
     </head>
     <body>
         <div id="bulldozer" class="hidden"><img src="bulldozer-R.jpg" alt="Bulldozer" id="img1"></div>
@@ -625,12 +626,12 @@
             //if checkNeighbour, can return 1-4 for neighbour direction
             function updateACellDataWallForMove(cData, position, wall, value, checkNeighbour){
 
-                console.log("updateACellDataWallForMove");
-                console.log(cData);
-                console.log(position);
-                console.log(wall);
-                console.log(value);
-                console.log(checkNeighbour);
+				console.log(
+					"updateACellDataWallForMove",
+					{
+						cData,position,wall,value,checkNeighbour
+					}
+				);
 
 
                 let posY = parseInt(position/cData.width);
@@ -794,8 +795,8 @@
                         let c = document.createElement("td");
 
                         let index = i*cData.width + j;
-                        console.log("index " + index);
-                        console.log(cData.cells[index]);
+                        //console.log("index " + index);
+                        //console.log(cData.cells[index]);
 
                         setCellMode(c, getModeFromData( cData.cells[index] ));
                         r.appendChild(c);
@@ -804,8 +805,10 @@
                 }
 
                 //assuming table width and height are same
-
-                let cellWidthPx = parseInt(tableWidthPx / cData.width);
+				//added 4/12 -26
+				const adjust = -5;
+				//end added
+                let cellWidthPx = parseInt(tableWidthPx / cData.width) + adjust;
                 let toAdd = "\n\n#"+id+" td{ width: "+cellWidthPx+"px; height: "+cellWidthPx+"px; }\n \
                 #bulldozer{width: "+(cellWidthPx-4)+"px; height: "+(cellWidthPx-4)+"px;}";
                 addGlobalCss(toAdd);
@@ -1032,7 +1035,7 @@
                 msg.push("Ready");
                 msg.push("Ready");
 
-                console.log(progress_);
+                //console.log(progress_);
                 message(msg[progress_]);
 
                 switch(progress_){
@@ -1295,7 +1298,7 @@
             }
 
             function initControlPanel(cData, idCp, idLabyrint){
-                console.log("initcp")
+                //console.log("initcp")
                 let cp = document.getElementById(idCp);
 
                 let btns = cp.getElementsByTagName("button");
@@ -1685,5 +1688,6 @@
 				}
 			}
         </script>
+		<button id="startVRButton" style="display:none">sr</button>
     </body>
 </html>

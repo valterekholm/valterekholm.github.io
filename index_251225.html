@@ -1036,13 +1036,21 @@
 			
 			function areaSelectAll(textarea) {
 				const start = 0;
-				const end = textarea.innerHTML.length;
+				const end = textarea.value.length;
 				textarea.focus();
 				textarea.setSelectionRange(start, end);
 			}
 			
 			function areaUnselect(textarea){
-				textarea.setSelectionRange(textarea.innerHTML.length, textarea.innerHTML.length);
+				/*textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+				textarea.blur();
+				textarea.readOnly = true;
+				textarea.disabled = true;*/
+				
+				const pos = textarea.value.length;
+				textarea.focus();
+				textarea.setSelectionRange(pos, pos);
+				window.getSelection().removeAllRanges();
 				textarea.blur();
 			}
 			
